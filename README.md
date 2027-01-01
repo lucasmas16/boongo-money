@@ -4,6 +4,8 @@ App de finanças pessoais que roda no seu computador. Ele mostra quanto sobra no
 
 ![Fechamento do mês no computador: sobra prevista, contas, faturas e receitas](docs/imagens/computador.png)
 
+▶️ **[Veja como usar, em vídeo](https://youtu.be/vANyTy_6iQI)** (7 minutos): do primeiro acesso ao planejamento do ano, passando por todas as páginas.
+
 > **Versão beta.** Não houve auditoria de segurança independente. Guarde a senha, a frase de 12 palavras e as cópias antes de depender do app.
 
 ## O que ele faz
@@ -17,7 +19,7 @@ App de finanças pessoais que roda no seu computador. Ele mostra quanto sobra no
 
 ![No celular: Posso comprar?, orçamento e patrimônio](docs/imagens/celular.png)
 
-As imagens usam dados inventados.
+As imagens e o vídeo usam dados inventados.
 
 ## Instalar
 
@@ -50,6 +52,8 @@ Se você usa o Claude Code ou outro agente que roda comandos no seu computador, 
 Nunca passe a ele a senha do cofre, a frase ou tokens. O [guia](INSTALAR-COM-AGENTE.md) diz o que só você deve digitar.
 
 ## Primeiro uso
+
+O [vídeo](https://youtu.be/vANyTy_6iQI) mostra cada passo.
 
 1. Abra <http://localhost:4180> e crie o cofre com uma senha.
 2. Anote a **frase de 12 palavras** em papel ou em um gerenciador de senhas.
