@@ -1,0 +1,16 @@
+[workspace]
+members = ["cofre", "tela"]
+resolver = "2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
+
+# Derivar a chave da senha é a parte pesada: vale velocidade, não tamanho.
+[profile.release.package.argon2]
+opt-level = 3
+[profile.release.package.blake2]
+opt-level = 3

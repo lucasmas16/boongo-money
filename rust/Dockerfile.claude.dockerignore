@@ -1,0 +1,5 @@
+*
+!bin/servidor
+!claude-regras.json
+!claude-regras-livre.json
+!servidor/tests/claude-falso.sh

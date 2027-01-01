@@ -1,0 +1,35 @@
+# O que muda de rust/compose.yml para quem instalou. Os comandos do instalador juntam os dois e preenchem as variáveis.
+# "never": a imagem é sempre a montada neste computador; uma com o mesmo nome na internet nunca é baixada.
+services:
+  app:
+    image: ${BOONGO_NOME}:${BOONGO_VERSAO}
+    build: !reset null
+    pull_policy: never
+    user: ${BOONGO_USUARIO}
+  claude:
+    image: ${BOONGO_NOME}-claude:${BOONGO_VERSAO}
+    build: !reset null
+    pull_policy: never
+    user: ${BOONGO_USUARIO}
+  # Só liga depois de "boongo celular". A credencial fica em um volume, e não na pasta da pessoa.
+  tunel:
+    volumes: !override ["tunel:/etc/cloudflared:ro"]
+  # Abre, faz e sai: conversa com a Cloudflare para criar, conferir ou apagar o acesso pelo celular. Não enxerga os cofres nem o app.
+  celular:
+    profiles: [ferramenta]
+    # A mesma do Dockerfile.
+    image: node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+    user: "0:0"
+    init: true
+    entrypoint: [node, /w/instalar/celular.mjs]
+    volumes: ["..:/w:ro", "tunel:/tunel"]
+    networks: [ferramenta]
+    read_only: true
+    cap_drop: [ALL]
+    # Só para entregar a credencial ao usuário do túnel.
+    cap_add: [CHOWN, DAC_OVERRIDE]
+    security_opt: ["no-new-privileges:true"]
+networks:
+  ferramenta:
+volumes:
+  tunel:

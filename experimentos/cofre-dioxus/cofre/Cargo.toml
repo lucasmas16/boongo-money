@@ -1,0 +1,18 @@
+[package]
+name = "cofre"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+aes-gcm = "0.11"
+argon2 = { version = "0.6", default-features = false, features = ["alloc", "zeroize"] }
+base64 = "0.22"
+getrandom = { version = "0.4", features = ["wasm_js"] }
+miniz_oxide = { version = "0.9", features = ["with-alloc"] }
+rusqlite = { version = "0.44", features = ["bundled", "serialize", "wasm-bindgen"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+unicode-normalization = "0.1"
+zeroize = "1"

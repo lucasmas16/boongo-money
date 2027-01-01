@@ -1,0 +1,57 @@
+{
+ "patrimonio": {
+  "contas": 130000,
+  "investimentos": 1600005,
+  "divida": 419900,
+  "total": 1310105
+ },
+ "disponivelParaReserva": 317001,
+ "recusas": [
+  false,
+  true,
+  false,
+  false
+ ],
+ "metas": [
+  [
+   "Viagem Exemplo",
+   550003
+  ],
+  [
+   "Carro Modelo",
+   863002
+  ]
+ ],
+ "sobraMedia": 150008,
+ "cartoes": [
+  [
+   "Cartão Azul",
+   "2027-01",
+   16,
+   "2027-02"
+  ],
+  [
+   "Cartão Verde",
+   "2027-01",
+   21,
+   null
+  ]
+ ],
+ "juntar": [
+  [
+   100000,
+   "2027-01",
+   "2027-01"
+  ],
+  [
+   1000000,
+   "2027-01",
+   "2027-06"
+  ],
+  [
+   2500000,
+   "2027-01",
+   "2028-01"
+  ]
+ ]
+}

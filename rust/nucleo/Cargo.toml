@@ -1,0 +1,10 @@
+[package]
+name = "nucleo"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Versão pequena da "regex", para o app baixar menos.
+regex-lite = "0.1"
+unicode-normalization = "0.1"

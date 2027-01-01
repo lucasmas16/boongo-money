@@ -1,0 +1,82 @@
+name: Versão
+
+# Gera o que a pessoa baixa: o pacote do código, os instaladores, o guia do agente e as somas. Nenhuma imagem é publicada.
+# Com uma etiqueta "v0.3.0", deixa tudo em um RASCUNHO, que só o dono do repositório vê e publica.
+# Pelo botão "Run workflow", faz o mesmo sem criar o rascunho: os arquivos ficam na página da execução, por 7 dias.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: versao-${{ github.ref }}
+
+jobs:
+  arquivos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      versao: ${{ steps.gerar.outputs.versao }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - id: gerar
+        run: |
+          versao=$(sed -n 's/^version = "\(.*\)"$/\1/p' rust/Cargo.toml | head -1)
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$versao" ]; then
+            echo "::error::A etiqueta é $GITHUB_REF_NAME, mas rust/Cargo.toml diz $versao."
+            exit 1
+          fi
+          node instalar/empacotar.mjs "$GITHUB_REPOSITORY" saida
+          # Quem gerar de novo, em outro computador, precisa chegar aos mesmos arquivos.
+          node instalar/empacotar.mjs "$GITHUB_REPOSITORY" outra
+          diff -r saida outra
+          (cd saida && sha256sum -c SHA256SUMS && cat SHA256SUMS >>"$GITHUB_STEP_SUMMARY")
+          echo "versao=$versao" >>"$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: instalador
+          path: saida/
+          if-no-files-found: error
+          retention-days: 7
+
+  verificar:
+    uses: ./.github/workflows/verificar.yml
+
+  # Monta do zero em x64 e ARM, usa de verdade e joga fora.
+  instalador:
+    uses: ./.github/workflows/instalador.yml
+
+  rascunho:
+    if: github.ref_type == 'tag'
+    needs: [arquivos, verificar, instalador]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # A única parte que pode escrever no repositório. Não baixa nem executa o código dele.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: instalador
+          path: saida
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSAO: ${{ needs.arquivos.outputs.versao }}
+        run: |
+          cd saida
+          sha256sum -c SHA256SUMS
+          cat >../notas.md <<FIM
+          Escreva aqui o que mudou.
+
+          **Instalar ou atualizar:** siga o [README](https://github.com/$GH_REPO#readme). É preciso ter o Docker. O app é montado no seu computador; nenhuma imagem pronta é publicada.
+
+          Não houve auditoria de segurança independente. As somas dos arquivos estão em \`SHA256SUMS\`.
+          FIM
+          gh release create "v$VERSAO" --draft --verify-tag --title "BoongoMoney $VERSAO" --notes-file ../notas.md -- *

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abrir cofre — Dioxus</title>
+    <link rel="stylesheet" href="./estilo.css" />
+    <link rel="stylesheet" href="./tela.css" />
+    <link rel="modulepreload" href="./app.js" />
+    <link rel="preload" href="./app_bg.wasm" as="fetch" type="application/wasm" crossorigin />
+  </head>
+  <body>
+    <div id="main"></div>
+    <script type="module">
+      import iniciar from './app.js'
+      iniciar()
+    </script>
+  </body>
+</html>

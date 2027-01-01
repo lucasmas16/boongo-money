@@ -1,0 +1,411 @@
+{
+  "description": "Exceções revisadas por conteúdo exato. Revisar novamente após qualquer alteração.",
+  "files": {
+    "LICENCAS-DE-TERCEIROS.txt": {
+      "sha256": "4328f4f9db164303f8a3020c3adc1ae92bcc63fb5916c5fc217fe8de24b228a4",
+      "reason": "Avisos de licença de terceiros, com os contatos públicos dos autores",
+      "rules": [
+        "email"
+      ]
+    },
+    "android/app/src/main/res/drawable-land-hdpi/splash.png": {
+      "sha256": "08cc34ad7713fe7ed58bceaa37b2387b670c53cd60264b4bd6442db3098e75dc",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/drawable-land-mdpi/splash.png": {
+      "sha256": "5cf98b4451bd99b20df26f9e608a46946118be6b0ae90762f9ca1786a30c76ff",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/drawable-land-xhdpi/splash.png": {
+      "sha256": "22f87e1e3bc89aa01a7dbc39c9a4db058cd0bf4ad3fe9f55712bf69eb997f4bf",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/drawable-land-xxhdpi/splash.png": {
+      "sha256": "42aa26392546fcdee1b8d3ac6d4b41bfcceb41dc6a4f3a3c30c24a8a8f4db862",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/drawable-land-xxxhdpi/splash.png": {
+      "sha256": "60393ce8636fd263e4e1fea3fd4ab2de948c6295e898fda9b50ac4e5283be809",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/drawable-port-hdpi/splash.png": {
+      "sha256": "c5015f4ba3628392b538386c5e210f0b94f352a3160adab934fd0311972137ca",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/drawable-port-mdpi/splash.png": {
+      "sha256": "07fa579e1c83e04ba7f9cbcbfcf41b68e15fe3638f2c44a04e58b809103e6b69",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/drawable-port-xhdpi/splash.png": {
+      "sha256": "b73049cb37fe76d6c11b87a796766bf6af0c85483b31eb6a921657b0d764a4b9",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/drawable-port-xxhdpi/splash.png": {
+      "sha256": "0c7f1212f25b7b90e9a6e1d320013e4ff3d3e03e634cbb07b7b7981cac51627f",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/drawable-port-xxxhdpi/splash.png": {
+      "sha256": "3db071a03b2f8ffe0dfd4170fc59842d53cd15bba5e88af59401d58efabf7827",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/drawable/splash.png": {
+      "sha256": "5cf98b4451bd99b20df26f9e608a46946118be6b0ae90762f9ca1786a30c76ff",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+      "sha256": "0b67158f4cf638cdd2872217515b1de7acaf427ccb2a8a2514e48812c3e674a3",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-hdpi/ic_launcher_background.png": {
+      "sha256": "21f3e5359892cec796a82d81296b9651a1b02294cfbd08760fb6b792a2fa612e",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png": {
+      "sha256": "40709a858c67a0352d0a9aee16f042494af335eea3660608f8a2fa0c4376d476",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png": {
+      "sha256": "8fa687166620e684845c795050ee980be078deede279ed26fb0f064f3065e7c2",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-ldpi/ic_launcher.png": {
+      "sha256": "d28b78bb5b6b38e99a518804aedd03e656b11042dc74ac54eb198ddd3fdd04cc",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-ldpi/ic_launcher_background.png": {
+      "sha256": "a056316e104574323350e6b6032b47b1da28acd67f9f0117e26a13d759a04aab",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-ldpi/ic_launcher_foreground.png": {
+      "sha256": "8d0eb206cc52b3fa2bf6ff13c9f196124f656221ef23b6232776a278a9152ecf",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-ldpi/ic_launcher_round.png": {
+      "sha256": "0e70ba9adcd711a95eb1fd7be3999779ab6554e0e191246ea2f7015359fbd659",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+      "sha256": "b7a79a13b9767989b3ede2348276a3f574d85e9c8e4b7dad295294caf69fe612",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-mdpi/ic_launcher_background.png": {
+      "sha256": "569b67daaeb64a8ce9621d41a409303ae618571813a812f5114dc8dc3f62f09a",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png": {
+      "sha256": "a10ff27185beb134978d85118ccbef69af80dc1c4bf37074eb674bbe60b9038a",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png": {
+      "sha256": "6dc6ba995bb42129806e28675ceff0e5f374a263066101f9baed1dea3afd9026",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+      "sha256": "df581e5208424c91abf1fea2180ba05d8c75da9808dc0afd3d4e6f324588d467",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-xhdpi/ic_launcher_background.png": {
+      "sha256": "90f73c5533884714e0aa516d8088ac4e6fd66a8a7178ed28d50e6919743d76a4",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png": {
+      "sha256": "11f1cd654a178fb977cae45fc4e5a49e8405b6ca853f3d1387bfd7ca9982c219",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png": {
+      "sha256": "b74919d180e9b501f9bec31ead19b97eec22e3e73319f02fb7d69888754f0b7f",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+      "sha256": "cfe664dfe99219697e97df25dbbf4d04c748ebf759af7666c2d217c1c8f7d01a",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_background.png": {
+      "sha256": "ac82671b2cc727f14773d688cc931d396a2c21beba7ca968023d881b4433d112",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png": {
+      "sha256": "3007625c596136d75224cdf2a2b3d37b5d2d86d18e19f9c1c5fe29a2fea2e91a",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png": {
+      "sha256": "5b7cf5d026a5978a0bef66220e2e3085a190068d4dcd2ebedf5b309eaf54ac81",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+      "sha256": "8dfe12186e3896e8086527f51022652671044cd4bdd7936521ae44d3a832d9cb",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png": {
+      "sha256": "d09b31e587c3730353caac02a2f3e354ff5a60aa6e1c5ddf67bf87940891cff1",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png": {
+      "sha256": "d0b2dc759c730e5bf1780f330991e6009cefe35733ce1f9bfa7be07a7f079956",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png": {
+      "sha256": "8321fc5709a0901d066db610a8488936cac5f8848047b82d272972ee0ab4d536",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "android/gradle/wrapper/gradle-wrapper.jar": {
+      "sha256": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172",
+      "reason": "Wrapper Gradle: arquivo de bootstrap com classes e licença, sem dados de aplicação",
+      "binary": true
+    },
+    "assets/icon-background.png": {
+      "sha256": "28482b1d0208ab66656e705f0dd707933b5bbbb8d5dcf5dd52d8da8a73643f8e",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "assets/icon-foreground.png": {
+      "sha256": "e070718f73824d4aa1afb37698bca6c10043423557aff679027883c374f4775d",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "assets/icon-only.png": {
+      "sha256": "43d000698dc44238a0677127bdbb995e7d76b31c2d320d66b91f73483bb8d913",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "build/icon.ico": {
+      "sha256": "ca9fec576434b2b8c2d4123b18aa06414f99249c04383541f913135bfc42f37a",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "build/icon.png": {
+      "sha256": "43d000698dc44238a0677127bdbb995e7d76b31c2d320d66b91f73483bb8d913",
+      "reason": "Recurso visual de aplicativo revisado",
+      "binary": true
+    },
+    "docs/app-novo/1-base-a.png": {
+      "sha256": "db20c6c543193faaa24680f58a8f8c543410795077bce92c7fa7c01512e8adb4",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/app-novo/1-base-b.png": {
+      "sha256": "930520c3dd57e34765f634ceef12379f8fc83eb44a48276cf6994992e35705ca",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/app-novo/10-servidor.png": {
+      "sha256": "628d978dfc519ea9127c58ad6e38095ec1034654841bfa832eb94887532c4c4c",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/app-novo/11-claude.png": {
+      "sha256": "8495b18b800fd3b9998a641174e3e11b0571dd505b8214c213b68c24bb05e6d0",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/app-novo/12-celular.png": {
+      "sha256": "693d4096c64f1de0fe9aa958e7fbe073519162d6d48aef60f7a0edfb076a2816",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/app-novo/13-whatsapp.png": {
+      "sha256": "62ff05adad7344ba88a980f99641be9c6ee8356139d297fea518e4bab5012fdc",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/app-novo/2-lancar.png": {
+      "sha256": "7cfbf5a6b7fc2fe6dbc81dc9a88187113587b5838a00e7dd6ff54f568aeee2db",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/app-novo/3-fechamento.png": {
+      "sha256": "e4a2bc16b145fe92642cbe4991d595877d5aacd942988d48e443804be24af4e1",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/app-novo/4-busca.png": {
+      "sha256": "c43e862ff35667ed528c47be2ece87be7011c8430ea2bc93d5db3bdba8f1748a",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/app-novo/5-ajustes.png": {
+      "sha256": "f65cc46a204536f036f768d908c95476c0600f60efcd336d2b96afaa44d8eb48",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/app-novo/6-planejamento.png": {
+      "sha256": "13bef63a43619589ceecb16943ee2e437d57bc8ae141484e36f7eed8c98306a3",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/app-novo/7-visual-computador.png": {
+      "sha256": "067b27f229d86ea083c4c97aaf17b458d06f85131c74e42692a631e472e3625a",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/app-novo/7-visual.png": {
+      "sha256": "5fd6960bec3d116e139b00a5d86fdc22bc834ea6554d7ffba8571646a73367bf",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/app-novo/8-comprar.png": {
+      "sha256": "1acf2d570dc1b728655cd1454b43cf89e1896d5bc0b7b0479799753474f300e5",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/app-novo/8-dinheiro.png": {
+      "sha256": "d5294006aff0fd7db2a2cfd6d355f2a9a3df61689bb3ee40b854979c8477b32a",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/app-novo/9-importar-computador.png": {
+      "sha256": "e1d0212c53e1b0dd6968c745549f58559e05bda85da21a18520a72d531b831e9",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/app-novo/9-importar.png": {
+      "sha256": "8f4b55345ddbfe76defc21c63b4eff3b8fbb6d1d019090e1f8c6cfb1306a990a",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/comparativo-telas/1-inicio.png": {
+      "sha256": "0633b45188d2749bb176c4dab7b1e5125ab9ad0358350c13c35d5ca6f6d997b0",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/comparativo-telas/2-formulario.png": {
+      "sha256": "bd43a96c2f0727b2ba77a9da40fbab36c912a4081bc0325366bf14f641da34db",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/comparativo-telas/3-erros.png": {
+      "sha256": "f4ba4b4dafd4592c6ca96926337c46b340a05a59a745d0934a5eccb25d9d14a0",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/comparativo-telas/4-preenchido.png": {
+      "sha256": "2d1d6540bfc083e28ba84f36501e753dd232d978a3f0a8e3786ecfeef4c62486",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/comparativo-telas/5-lancado.png": {
+      "sha256": "ea09671264781275bb8c0d5a228c89d0ada1133de66928661303cafcfda73077",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/imagens/celular.png": {
+      "sha256": "4169494a33eda8e1758131002338c3f2d18138c1c6c9df9abbe0bb1eb03d9a65",
+      "reason": "Captura de teste com dados inventados",
+      "binary": true
+    },
+    "docs/imagens/computador.png": {
+      "sha256": "0bdac0b0bce04f8bcf1b3042981991ab8b4d660e7be6aedcd47558ba14c71807",
+      "reason": "Captura de teste com dados inventados",
+      "binary": true
+    },
+    "docs/prova-cofre/1-senha-incorreta.png": {
+      "sha256": "57044a2615bb7c720e2d07ec781e9166124bb851b506810bbdca8ffb2f200a07",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/prova-cofre/2-grafico.png": {
+      "sha256": "c413671d1e6e2c88574345ac87f2b725d554a8d3b5e0ef1bf72ac6b23dd5a28b",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/prova-cofre/3-outro-mes.png": {
+      "sha256": "827e4c62dc1840a812fa882769d7f6e50a83d53019671b0934cc92d7d7c6e7dd",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "docs/prova-cofre/4-tabela.png": {
+      "sha256": "5f9ae5b591d88548330db38a928d36fdae1c3467fbc47d324a70382f68f114d4",
+      "reason": "Captura de protótipo com dados inventados",
+      "binary": true
+    },
+    "drizzle/meta/0000_snapshot.json": {
+      "sha256": "7208d843826e492cbe133d10d77be4022a89886fb65923491d3b36989235deba",
+      "reason": "UUID de versão do esquema",
+      "rules": [
+        "longIdentifier"
+      ]
+    },
+    "drizzle/meta/_journal.json": {
+      "sha256": "8cf8b123b9db8990c24888ac8a57fe86b5283adefd30b1809672eb64bbee1feb",
+      "reason": "Timestamp de migração",
+      "rules": [
+        "longIdentifier"
+      ]
+    },
+    "package-lock.json": {
+      "sha256": "80e78a50e325f2b40ca7077efb97c67a6646e11b62e53dd0ed65ec7924756519",
+      "reason": "Contatos públicos de suporte de dependências",
+      "rules": [
+        "email"
+      ]
+    },
+    "rust/tela/icones/192.png": {
+      "sha256": "cc66e0f58ae36015f8bcc3e1a4ad5015d2f6aa220257d1afeb96ff7ff269d24f",
+      "reason": "Ícone do app, feito de public/favicon.svg",
+      "binary": true
+    },
+    "rust/tela/icones/512.png": {
+      "sha256": "e638d2fd04c8ed77eaa22f4f1116417aac6dae992196d84980dc0e116bd55fcc",
+      "reason": "Ícone do app, feito de public/favicon.svg",
+      "binary": true
+    },
+    "rust/tela/icones/apple-180.png": {
+      "sha256": "bcf803992025eed20efab0008e665d792b28fe0513f276477159d154c0c10881",
+      "reason": "Ícone do app, feito de public/favicon.svg",
+      "binary": true
+    },
+    "rust/tela/icones/mascara-512.png": {
+      "sha256": "8b38933b9755906572a4c142a728a032af33d8393326cad48b2100a264e70ee7",
+      "reason": "Ícone do app, feito de public/favicon.svg",
+      "binary": true
+    },
+    "src/lib/testkit.ts": {
+      "sha256": "fa2ca3b5c862efd59a614241de9a6e805b763d91ae0ff2f8bd2a2809c14d8a5c",
+      "reason": "Datas OFX e conta fictícia dos testes sanitizados",
+      "rules": [
+        "longIdentifier",
+        "bankAccount"
+      ]
+    },
+    "vendor/xlsx-0.20.3.tgz": {
+      "sha256": "8dc73fc3b00203e72d176e85b50938627c7b086e607c682e8d3c22c02bb99fe8",
+      "reason": "SheetJS: SRI conferida com registro de procedência; somente pacote da dependência",
+      "binary": true
+    }
+  }
+}

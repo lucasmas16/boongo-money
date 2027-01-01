@@ -1,0 +1,45 @@
+# Claude Code para ler faturas, separado dos cofres. O login fica em um volume, e não aqui.
+# "teste" troca o programa por um falso, que não usa a internet nem a conta (rust/testar-tela.mjs).
+ARG CLAUDE=oficial
+ARG BASE=debian:bookworm-slim
+# De onde vem o servidor: "local" é o de construir.mjs; "imagem" é o da imagem já montada pelo instalador, em APP.
+ARG ORIGEM=local
+ARG APP=scratch
+
+# Versão e soma do manifesto publicado em downloads.claude.ai/claude-code-releases/<versão>/manifest.json (linux-x64 e linux-arm64).
+FROM scratch AS claude-oficial-amd64
+ADD --checksum=sha256:74c5538dddbdbacc701f55ada9b49f5b28790929678fcefe7e2e0c0331e48eb2 --chmod=755 \
+  https://downloads.claude.ai/claude-code-releases/2.1.355/linux-x64/claude /claude
+
+FROM scratch AS claude-oficial-arm64
+ADD --checksum=sha256:9122e782be1afe2477fc686d38ef821670a92d5a9ae1b7a24835bf924b4d9947 --chmod=755 \
+  https://downloads.claude.ai/claude-code-releases/2.1.355/linux-arm64/claude /claude
+
+FROM scratch AS claude-falso
+COPY --chmod=755 servidor/tests/claude-falso.sh /claude
+FROM claude-falso AS claude-teste-amd64
+FROM claude-falso AS claude-teste-arm64
+
+FROM claude-${CLAUDE}-${TARGETARCH} AS claude
+
+FROM scratch AS servidor-local
+COPY bin/servidor /servidor
+FROM ${APP} AS servidor-imagem
+FROM servidor-${ORIGEM} AS servidor
+
+FROM ${BASE}
+COPY --from=claude /claude /usr/local/bin/claude
+COPY --from=servidor /servidor /servidor
+# O padrão recusa chave de API e conta do Console: só a assinatura do claude.ai, que já está paga.
+# O instalador troca por claude-regras-livre.json e "qualquer", e cada pessoa escolhe a conta dela.
+ARG REGRAS=claude-regras.json
+COPY ${REGRAS} /etc/claude-code/managed-settings.json
+ARG CONTA=assinatura
+ENV BOONGO_CLAUDE_CONTA=${CONTA}
+# Os volumes nascem com o dono e a permissão destas pastas. No Linux, o instalador usa o número da própria pessoa.
+RUN mkdir -m 0777 /canal /claude && chown 65532:65532 /canal /claude
+# O mesmo usuário comum do outro contêiner.
+USER 65532:65532
+WORKDIR /claude
+ENV HOME=/claude CLAUDE_CONFIG_DIR=/claude
+ENTRYPOINT ["/servidor", "claude"]

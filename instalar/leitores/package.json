@@ -1,0 +1,10 @@
+{
+  "name": "boongomoney-leitores",
+  "private": true,
+  "description": "Só o que a montagem das páginas usa: leitores de PDF e de planilha e o otimizador de WebAssembly. Mesmas versões do package.json da raiz.",
+  "dependencies": {
+    "binaryen": "134.0.0",
+    "pdfjs-dist": "6.2.108",
+    "xlsx": "file:../../vendor/xlsx-0.20.3.tgz"
+  }
+}

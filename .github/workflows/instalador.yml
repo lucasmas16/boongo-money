@@ -1,0 +1,46 @@
+name: Instalador
+
+# Instala de verdade, em uma máquina limpa. Demora, então só roda quando algo que entra na montagem muda.
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: &montagem
+      - instalar/**
+      - drizzle/*.sql
+      - vendor/**
+      - rust/Cargo.lock
+      - rust/compose.yml
+      - rust/paginas.mjs
+      - .github/workflows/instalador.yml
+  pull_request:
+    paths: *montagem
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instalador-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: ${{ matrix.maquina }}
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        maquina: [ubuntu-24.04, ubuntu-24.04-arm]
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: docker version && docker compose version && docker buildx version && df -h / && free -m
+      - run: node instalar/testar.mjs

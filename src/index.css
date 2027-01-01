@@ -1,0 +1,168 @@
+@import 'tailwindcss';
+
+/*
+ * Temas via CSS variables. O Tailwind v4 emite `var(--color-<cor>-<tom>)` para cada
+ * utility de cor, então redefinir essas variáveis por [data-theme] troca o app inteiro
+ * sem tocar em nenhum componente. Convenção de papéis (mantida em todos os temas):
+ *   slate  = escala neutra (950 = fundo do app, 900 = superfície de card, 800/700 = bordas,
+ *            500 = texto secundário, 400 = labels, 100/200 = texto principal)
+ *   emerald= cor de marca/positivo de destaque (600 = fundo de botão + texto branco)
+ *   amber  = avisos | red = negativo/perigo | sky = info | blue = saldo positivo nos gráficos
+ * Em temas claros as superfícies (900) ficam mais claras que o fundo (950) e os textos escuros.
+ */
+
+/* ===== DRACULA (escuro) — padrão ===== */
+:root,
+:root[data-theme='dracula'] {
+  color-scheme: dark;
+  --color-slate-950: #1a1b26;
+  --color-slate-900: #282a36;
+  --color-slate-800: #343847;
+  --color-slate-700: #44475a;
+  --color-slate-600: #565b73;
+  --color-slate-500: #6272a4;
+  --color-slate-400: #7e87b3;
+  --color-slate-300: #9aa3c8;
+  --color-slate-200: #c8cce0;
+  --color-slate-100: #f8f8f2;
+  --color-slate-50: #ffffff;
+
+  --color-emerald-300: #7dffa6;
+  --color-emerald-400: #50fa7b;
+  --color-emerald-500: #34e565;
+  --color-emerald-600: #1fb050;
+  --color-emerald-700: #178f3d;
+  --color-emerald-900: #0c3d22;
+  --color-emerald-950: #06220f;
+
+  --color-amber-200: #ffe2bf;
+  --color-amber-300: #ffce99;
+  --color-amber-400: #ffb86c;
+  --color-amber-600: #e0913c;
+  --color-amber-800: #8a5418;
+  --color-amber-900: #5e3a10;
+  --color-amber-950: #2f1d08;
+
+  --color-red-200: #ffd1d1;
+  --color-red-300: #ffa3a3;
+  --color-red-400: #ff7b7b;
+  --color-red-600: #ff5555;
+  --color-red-800: #c23c3c;
+  --color-red-900: #7d2727;
+  --color-red-950: #3f1414;
+
+  --color-sky-300: #a4eeff;
+  --color-sky-900: #0d4b5e;
+
+  --color-blue-400: #79c0e8;
+  --color-blue-500: #5aa9d8;
+  --color-blue-600: #4391c4;
+
+  --color-purple-400: #bd93f9;
+  --color-pink-400: #ff79c6;
+}
+
+/* ===== ALUCARD (claro — par oficial do Dracula) ===== */
+:root[data-theme='alucard'] {
+  color-scheme: light;
+  --color-slate-950: #fffbeb;
+  --color-slate-900: #fffef7;
+  --color-slate-800: #ece7d2;
+  --color-slate-700: #ddd7bf;
+  --color-slate-600: #b8b299;
+  --color-slate-500: #8c8568;
+  --color-slate-400: #6b6549;
+  --color-slate-300: #4a4632;
+  --color-slate-200: #2e2b1d;
+  --color-slate-100: #1f1f1f;
+  --color-slate-50: #000000;
+
+  --color-emerald-300: #1c7d10;
+  --color-emerald-400: #188a0d;
+  --color-emerald-500: #15780b;
+  --color-emerald-600: #14710a;
+  --color-emerald-700: #0f5908;
+  --color-emerald-900: #d9efc9;
+  --color-emerald-950: #eef7e3;
+
+  --color-amber-200: #7a4a12;
+  --color-amber-300: #8f4f12;
+  --color-amber-400: #a34d14;
+  --color-amber-600: #c98a3c;
+  --color-amber-800: #f0d9b8;
+  --color-amber-900: #f7e9d2;
+  --color-amber-950: #fdf6ea;
+
+  --color-red-200: #a32a1e;
+  --color-red-300: #b8331f;
+  --color-red-400: #cb3a2a;
+  --color-red-600: #cb3a2a;
+  --color-red-800: #e8a99f;
+  --color-red-900: #f5d6d0;
+  --color-red-950: #fdeeeb;
+
+  --color-sky-300: #036a96;
+  --color-sky-900: #d4eaf5;
+
+  --color-blue-400: #1f6fb0;
+  --color-blue-500: #1a619c;
+  --color-blue-600: #15527f;
+
+  --color-purple-400: #644ac9;
+  --color-pink-400: #a3144d;
+}
+
+/* ===== SUAVE (claro neutro) ===== */
+:root[data-theme='suave'] {
+  color-scheme: light;
+  --color-slate-950: #f6f8fb;
+  --color-slate-900: #ffffff;
+  --color-slate-800: #e2e8f0;
+  --color-slate-700: #cbd5e1;
+  --color-slate-600: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-400: #475569;
+  --color-slate-300: #334155;
+  --color-slate-200: #1e293b;
+  --color-slate-100: #0f172a;
+  --color-slate-50: #000000;
+
+  --color-emerald-300: #047857;
+  --color-emerald-400: #059669;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-900: #d1fae5;
+  --color-emerald-950: #ecfdf5;
+
+  --color-amber-200: #92400e;
+  --color-amber-300: #b45309;
+  --color-amber-400: #d97706;
+  --color-amber-600: #d97706;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+  --color-amber-950: #fffbeb;
+
+  --color-red-200: #991b1b;
+  --color-red-300: #b91c1c;
+  --color-red-400: #dc2626;
+  --color-red-600: #dc2626;
+  --color-red-800: #fca5a5;
+  --color-red-900: #fee2e2;
+  --color-red-950: #fef2f2;
+
+  --color-sky-300: #0369a1;
+  --color-sky-900: #e0f2fe;
+
+  --color-blue-400: #2563eb;
+  --color-blue-500: #1d4ed8;
+  --color-blue-600: #1e40af;
+
+  --color-purple-400: #7c3aed;
+  --color-pink-400: #db2777;
+}
+
+body {
+  @apply bg-slate-950 text-slate-100 antialiased;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}

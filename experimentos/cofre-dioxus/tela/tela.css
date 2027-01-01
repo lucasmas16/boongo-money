@@ -1,0 +1,33 @@
+:root { --cartoes: #338ced; --contas: #e76624; }
+.campo > .arquivo { display: flex; align-items: center; margin: 0; color: var(--texto); font-size: 16px; min-height: 56px; padding: 0 16px; border: 1px dashed var(--borda); border-radius: 12px; cursor: pointer; overflow-wrap: anywhere; }
+.arquivo:focus-within { outline: 2px solid var(--marca); outline-offset: 2px; }
+.arquivo input { position: absolute; width: 1px; min-height: 0; height: 1px; padding: 0; opacity: 0; }
+.salvar { margin-top: 18px; }
+.salvar:disabled { opacity: .6; cursor: progress; }
+.cartao { padding: 16px; border-radius: 18px; background: var(--superficie); }
+.cartao h2 { margin: 0; font-size: 17px; color: var(--texto); }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 12px; color: var(--suave); font-size: 13px; }
+.legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.legenda i { width: 10px; height: 10px; border-radius: 3px; }
+.legenda i.linha { width: 16px; height: 0; border-radius: 0; border-top: 2px dashed var(--suave); }
+.grafico { position: relative; margin: 0 -8px; }
+.grafico svg { position: relative; z-index: 1; pointer-events: none; display: block; width: 100%; height: auto; }
+.grafico text { fill: var(--suave); font: 11px var(--fonte); font-variant-numeric: tabular-nums; }
+.grafico text.sel { fill: var(--texto); font-weight: 700; }
+.toques { position: absolute; inset: 0 0 0 11.08%; display: flex; }
+.toques button { flex: 1; min-width: 0; padding: 0; border: 0; border-radius: 6px; background: none; }
+.toques button:hover { background: rgb(248 248 242 / .06); }
+.toques button[aria-pressed='true'] { background: rgb(248 248 242 / .1); }
+.detalhe { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 14px 0 0; font-size: 15px; }
+.detalhe h3 { grid-column: 1 / -1; margin: 0; font-size: 15px; }
+.detalhe dt { color: var(--suave); }
+.detalhe dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; }
+.detalhe .sobra { font-weight: 700; color: var(--texto); }
+details { margin-top: 16px; }
+summary { min-height: 44px; line-height: 44px; color: var(--suave); cursor: pointer; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 0; border-bottom: 1px solid var(--elevado); text-align: right; font-weight: 400; }
+th:first-child { text-align: left; }
+thead th { color: var(--suave); }
+.copia { width: 100%; min-height: 48px; margin-top: 16px; border: 1px solid var(--borda); border-radius: 14px; background: none; font-weight: 600; }
+.nota { color: var(--suave); font-size: 13px; }

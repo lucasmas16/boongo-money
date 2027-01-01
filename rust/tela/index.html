@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3f4f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1b26" media="(prefers-color-scheme: dark)" />
+    <title>BoongoMoney</title>
+    <script>
+      // Antes de a página aparecer, para não piscar na cor errada. Sem escolha, vale a do aparelho.
+      window.usarTema = (t) => {
+        const [claro, escuro] = document.querySelectorAll('meta[name=theme-color]')
+        document.documentElement.dataset.tema = t ?? ''
+        claro.content = t === 'escuro' ? '#1a1b26' : '#f3f4f9'
+        escuro.content = t === 'claro' ? '#f3f4f9' : '#1a1b26'
+      }
+      try { usarTema(localStorage.getItem('boongomoney-novo:tema')) } catch {}
+    </script>
+    <!-- Com o cookie: atrás do login da Cloudflare, sem ele o navegador não alcança este arquivo. -->
+    <link rel="manifest" href="./app.webmanifest" crossorigin="use-credentials" />
+    <link rel="icon" href="./icones/192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./icones/apple-180.png" />
+    <link rel="stylesheet" href="./estilo.css" />
+    <link rel="modulepreload" href="./app.js" />
+    <link rel="preload" href="./app_bg.wasm" as="fetch" type="application/wasm" crossorigin />
+  </head>
+  <body>
+    <div id="main"></div>
+    <script type="module">
+      import iniciar from './app.js'
+      iniciar()
+    </script>
+    <script>
+      // O Chrome avisa cedo que o app pode ser instalado; o botão fica em "Aparência".
+      addEventListener('beforeinstallprompt', (e) => (window.convite = e))
+      // Guarda o app para abrir sem internet. Uma versão nova baixa em segundo plano e entra na tela da senha, com o campo vazio, ou quando a pessoa toca em "Atualizar".
+      if (navigator.serviceWorker) {
+        let registro, pedi = false
+        const parado = () => {
+          const t = document.querySelector('[data-parado]')
+          return !!t && ![...t.querySelectorAll('input')].some((i) => i.value)
+        }
+        navigator.serviceWorker.addEventListener('controllerchange', () => pedi && location.reload())
+        window.versaoNova = () => !!registro?.waiting && !pedi
+        window.trocarVersao = () => {
+          if (!versaoNova()) return
+          pedi = true
+          registro.active?.postMessage('largar')
+          registro.waiting.postMessage('trocar')
+          // Se não trocar logo, o aviso volta, e a página não recarrega de surpresa mais tarde.
+          setTimeout(() => (pedi = false), 8000)
+        }
+        const cuidar = async () => {
+          if (!document.querySelector('main')) return
+          registro ??= await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {})
+          if (parado()) trocarVersao()
+        }
+        setInterval(cuidar, 1500)
+        document.addEventListener('visibilitychange', () => document.hidden || registro?.update().catch(() => {}))
+      }
+    </script>
+  </body>
+</html>

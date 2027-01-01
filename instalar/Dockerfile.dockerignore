@@ -1,0 +1,19 @@
+# Só o que pode entrar na montagem. Nada de .env, cofres, testes ou arquivos já compilados.
+*
+!drizzle/*.sql
+!vendor/xlsx-0.20.3.tgz
+!instalar/leitores/package.json
+!instalar/leitores/package-lock.json
+!rust/Cargo.toml
+!rust/Cargo.lock
+!rust/paginas.mjs
+!rust/*/Cargo.toml
+!rust/nucleo/src
+!rust/cofre/src
+!rust/servidor/src
+!rust/tela/src
+!rust/tela/icones
+!rust/tela/index.html
+!rust/tela/estilo.css
+!rust/tela/app.webmanifest
+!rust/tela/sw.js

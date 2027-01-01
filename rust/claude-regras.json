@@ -1,0 +1,4 @@
+{
+  "forceLoginMethod": "claudeai",
+  "disableClaudeAiConnectors": true
+}

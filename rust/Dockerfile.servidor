@@ -1,0 +1,9 @@
+# Só o servidor e as páginas, já compilados por construir.mjs. Sem terminal nem outros programas.
+FROM gcr.io/distroless/cc-debian12:nonroot
+COPY bin/servidor /servidor
+COPY dist /site
+# Os volumes nascem com o dono destas pastas: o usuário comum da imagem, e não o administrador.
+WORKDIR /canal
+WORKDIR /dados
+EXPOSE 8080
+ENTRYPOINT ["/servidor"]

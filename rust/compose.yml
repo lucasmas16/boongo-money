@@ -1,0 +1,91 @@
+# BoongoMoney no Docker deste computador. Ligar: npm run novo:abrir. Desligar: npm run novo:desligar.
+# A leitura de faturas com o Claude é opcional: npm run novo:claude. O acesso pelo celular também: npm run novo:celular.
+name: boongomoney
+services:
+  app:
+    image: boongomoney:local
+    build:
+      context: .
+      dockerfile: Dockerfile.servidor
+    restart: unless-stopped
+    # Só este computador alcança. O celular entra pelo túnel, e não pela rede da casa.
+    ports: ["127.0.0.1:${BOONGO_PORTA:-4180}:8080"]
+    environment:
+      # "sim" mostra a página do WhatsApp, para quem tem uma ponte que entregue as mensagens (entrada/README.md).
+      BOONGO_WHATSAPP: ${BOONGO_WHATSAPP:-}
+      BOONGO_ENDERECOS: ${BOONGO_ENDERECOS:-localhost:${BOONGO_PORTA:-4180}},${BOONGO_CELULAR:-}
+    volumes:
+      - dados:/dados
+      - canal:/canal
+      # Cópia de cada versão em uma pasta do Windows, fora do Docker.
+      - ${BOONGO_COPIAS:-${USERPROFILE:-${HOME}}/Documents/BoongoMoney-copias}:/copias
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    pids_limit: 100
+    healthcheck:
+      test: ["CMD", "/servidor", "saude"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      start_interval: 1s
+    logging:
+      options: { max-size: 1m, max-file: "3" }
+  # Só liga depois de "npm run novo:claude". Não enxerga os cofres nem as cópias, e não abre porta.
+  claude:
+    profiles: [claude]
+    image: boongomoney-claude:local
+    build:
+      context: .
+      dockerfile: Dockerfile.claude
+      args:
+        CLAUDE: ${BOONGO_CLAUDE:-oficial}
+        BASE: ${BOONGO_CLAUDE_BASE:-debian:bookworm-slim}
+    init: true
+    restart: unless-stopped
+    volumes:
+      # Por aqui os dois contêineres conversam.
+      - canal:/canal
+      # O login da conta.
+      - login:/claude
+    # Outra rede: ele sai para a internet, mas não alcança o app.
+    networks: [claude]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    pids_limit: 200
+    logging:
+      options: { max-size: 1m, max-file: "3" }
+  # Só liga depois de "npm run novo:celular". Leva os pedidos da Cloudflare até o app, sem abrir porta no computador nem no roteador.
+  tunel:
+    profiles: [celular]
+    # 2026.12.2. O código no fim garante que é sempre o mesmo programa.
+    image: cloudflare/cloudflared@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
+    command: [tunnel, --no-autoupdate, --config, /etc/cloudflared/config.yml, --metrics, "127.0.0.1:2000", run]
+    restart: unless-stopped
+    volumes:
+      # Só o endereço e a credencial deste túnel; a autorização da conta (cert.pem) fica de fora.
+      - ${BOONGO_TUNEL:-${USERPROFILE:-${HOME}}/.cloudflared/boongomoney}:/etc/cloudflared:ro
+    networks: [default]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 100
+    healthcheck:
+      test: ["CMD", "cloudflared", "tunnel", "--metrics", "127.0.0.1:2000", "ready"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      start_interval: 1s
+    logging:
+      options: { max-size: 1m, max-file: "3" }
+networks:
+  claude:
+volumes:
+  dados:
+  canal:
+  login:

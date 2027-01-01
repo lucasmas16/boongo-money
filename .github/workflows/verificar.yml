@@ -1,0 +1,52 @@
+name: Verificar
+
+on:
+  workflow_call:
+  push:
+    # As etiquetas de versão passam por versao.yml, que chama este.
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificar-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Os binários do Electron não são usados nas verificações.
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+      # As referências usadas pelos testes em Rust precisam ser o que o app atual grava hoje.
+      - run: node rust/app-atual.mjs referencia rust/cofre/tests/referencia.json && git diff --exit-code rust/cofre/tests
+      - run: npm run check:privacy
+      # Só o que vai para o app publicado bloqueia; ferramentas de desenvolvimento são revisadas à parte.
+      - run: npm audit --omit=dev
+
+  # O teste de tela do app novo (npm run novo:testar) roda no computador, com Docker e Chrome.
+  app-novo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install 1.94 --profile minimal --component rustfmt --target wasm32-unknown-unknown
+      - run: cargo +1.94 fmt --check
+      - run: cargo +1.94 test --locked -p nucleo -p cofre -p servidor
+      - run: cargo +1.94 build --locked -p tela --target wasm32-unknown-unknown

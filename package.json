@@ -1,0 +1,108 @@
+{
+  "name": "app",
+  "private": true,
+  "version": "0.2.1",
+  "license": "MIT",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "test": "node tools/selftest.mjs && node tools/test-mercadopago.mjs && node --test instalar/celular.test.mjs",
+    "check:privacy": "node tools/check-privacy.cjs",
+    "check": "npm run lint && npm run build && npm test && npm run check:privacy",
+    "preview": "vite preview",
+    "novo:construir": "node rust/construir.mjs",
+    "novo:testar": "node rust/construir.mjs --testar && node rust/testar-tela.mjs",
+    "novo:abrir": "node rust/abrir.mjs",
+    "novo:desligar": "docker compose -f rust/compose.yml --profile claude --profile celular down",
+    "novo:claude": "node rust/ligar-claude.mjs",
+    "novo:celular": "node rust/ligar-celular.mjs",
+    "novo:enviar": "node rust/entrada/enviar.mjs",
+    "electron": "electron .",
+    "desktop": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win && node scripts/write-release-checksums.cjs win",
+    "dist:mac": "npm run build && electron-builder --mac && node scripts/write-release-checksums.cjs mac",
+    "dist:mac:net": "sh scripts/dist-mac-net.sh"
+  },
+  "build": {
+    "appId": "com.boongo.money",
+    "productName": "BoongoMoney",
+    "asar": false,
+    "electronVersion": "42.11.18",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        { "target": "portable", "arch": ["x64"] },
+        { "target": "nsis", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "BoongoMoney-${version}-portable-${arch}.${ext}"
+    },
+    "nsis": {
+      "artifactName": "BoongoMoney-${version}-Setup-${arch}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "mac": {
+      "target": [
+        { "target": "dmg", "arch": ["arm64", "x64"] },
+        { "target": "zip", "arch": ["arm64", "x64"] }
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.finance",
+      "identity": null,
+      "artifactName": "BoongoMoney-${version}-${arch}.${ext}"
+    }
+  },
+  "dependencies": {
+    "@scure/bip39": "^2.2.0",
+    "@sqlite.org/sqlite-wasm": "^3.53.0-build1",
+    "@tailwindcss/vite": "^4.3.1",
+    "drizzle-orm": "^0.45.2",
+    "fflate": "^0.8.3",
+    "libsodium-wrappers-sumo": "^0.8.4",
+    "pdfjs-dist": "^6.2.108",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "tailwindcss": "^4.3.1",
+    "xlsx": "file:vendor/xlsx-0.20.3.tgz",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.4.1",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.4.1",
+    "@capacitor/core": "^8.4.1",
+    "@eslint/js": "^10.0.1",
+    "@types/libsodium-wrappers-sumo": "^0.7.8",
+    "@types/node": "^24.12.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "drizzle-kit": "^0.31.10",
+    "electron": "42.11.18",
+    "electron-builder": "^26.15.3",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.12"
+  }
+}
